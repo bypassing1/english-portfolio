@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daffa's English Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, quietly proud: a student's record set like a good reference book
+   IDEA a dictionary: the portfolio is an entry, each post test is indexed, each lesson becomes a glossary term
+   PICTURE the real submissions, layered in depth in the hero, then sliding past in a pinned strip as the page scrolls
+   COLOUR white paper, ink #121826, forms-violet #5a3fd6 for the course's hand, answer green #188038 only for correct answers
+   TYPE Newsreader (display, italic for phonetics) + Geist (interface and body)
+   LAYOUT laptop: headline and facts left, floating screenshots right; phone: headline, screenshots, facts in one column */
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0f1324);--ink:light-dark(#121826,#eceef6);--mut:light-dark(#5b6274,#9aa1b6);--rule:light-dark(#e2e4ec,#262c45);--lav:light-dark(#f4f1fc,#171c36);--vio:light-dark(#5a3fd6,#aa9cff);--ok:light-dark(#188038,#72cf8d);--pane:light-dark(#ffffff,#151a31);--out:cubic-bezier(.16,1,.3,1);--in:cubic-bezier(.7,0,.84,0)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.02;margin:0;text-wrap:balance}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--vio);outline-offset:3px;border-radius:4px}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin-inline:auto}
+.tw{position:relative}.tw .gh{color:transparent}.tw .ty{position:absolute;inset:0;display:block}
+.ty.on::after{content:"";display:inline-block;width:max(2px,.06em);height:.82em;background:var(--vio);margin-left:.06em;vertical-align:-.04em;animation:blink 900ms steps(1) infinite}
+.ty.done::after{animation:none;opacity:0}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid transparent;transition:border-color 200ms var(--out)}
+.nav.sc{border-color:var(--rule)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-block:14px}
+.brand{font:500 20px Newsreader,serif;color:inherit;text-decoration:none}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.nav ul a{display:block;padding:10px 12px;color:var(--mut);text-decoration:none;font-size:15px;transition:color 150ms var(--out)}
+.nav ul a:hover{color:var(--ink)}
+@media(max-width:420px){.nav ul a{padding:10px 7px}.brand{font-size:18px}}
+.bar{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--vio);transform-origin:left;transform:scaleX(0)}
+</style>
+<nav class="nav pad" id="nav"><div class="wrap">
+  <a class="brand" href="#top">Daffa Abdullah</a>
+  <ul><li><a href="#work">Work</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#about">About</a></li></ul>
+</div><i class="bar" id="bar"></i></nav>
+
+<style>
+.hero{padding-block:clamp(32px,5vw,72px) clamp(40px,6vw,96px);overflow-x:clip;position:relative;z-index:1}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"t s" "f s";gap:0 48px;align-items:end}
+.txt{grid-area:t}.facts{grid-area:f;align-self:start}.stage{grid-area:s;align-self:center}
+.entry{font-size:clamp(17px,1.6vw,20px);margin:0 0 clamp(16px,2vw,28px);color:var(--mut)}
+.entry b{font:500 1.15em Newsreader,serif;color:var(--ink)}
+.entry i{font-family:Newsreader,serif;margin-left:.5em}
+.hero h1{font-size:clamp(52px,7.6vw,116px);line-height:.92;letter-spacing:-.035em}
+#h1a,#h1b{display:block}
+#h1b{color:var(--mut)}
+.entry i{animation:fi 500ms var(--out) both;animation-delay:500ms}
+.entry i+i{animation-delay:650ms}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}}
+.tyjs .def .w{display:inline-block;opacity:0}
+.def.go .w{animation:wd 500ms var(--out) forwards;animation-delay:calc(var(--i)*28ms)}
+@keyframes wd{to{opacity:1;transform:none}}
+.tyjs .def .w{transform:translateY(.45em)}
+.def{font-size:clamp(17px,1.5vw,19px);max-width:42ch;margin:clamp(18px,2.4vw,28px) 0 clamp(24px,3vw,36px)}
+.id{margin:0;border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;max-width:560px}
+.id div{padding:11px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.id dt{color:var(--mut);font-size:13px}
+.id dd{margin:0;font-weight:500}
+.id .full dd{color:var(--ok)}
+.stage{position:relative;height:clamp(440px,48vw,640px)}
+.fl{position:absolute;padding:0;border:0;background:none;cursor:zoom-in;will-change:transform}
+.fl img{width:100%;border-radius:14px;box-shadow:0 0 0 1px light-dark(rgba(40,20,120,.10),rgba(255,255,255,.08)),0 30px 60px -30px rgba(30,20,90,.55);transform:rotate(var(--r));animation:pop 900ms var(--out) both;animation-delay:var(--dl);transition:transform 300ms var(--out)}
+.fl:hover img{transform:rotate(0deg) scale(1.03)}
+@keyframes pop{from{opacity:0;transform:translateY(60px) rotate(0deg) scale(.94)}}
+.f1{left:0;top:10%;width:40%;z-index:1}
+.f2{right:0;top:0;width:40%;z-index:2}
+.f3{left:27%;top:24%;width:46%;z-index:3}
+.lab{position:absolute;left:0;bottom:0;font-size:14px;color:var(--mut)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "s" "f"}.stage{height:clamp(380px,100vw,560px);margin-bottom:32px}}
+@media(max-width:480px){.id{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero pad" id="top"><div class="wrap">
+  <div class="txt">
+    <p class="entry"><b id="ent">portfolio</b><i>/pɔːtˈfəʊ.li.əʊ/</i><i>noun</i></p>
+    <h1><span id="h1a">English,</span><span id="h1b">first semester.</span></h1>
+    <p class="def" id="def">A collection of work that shows what someone learned. Here: my post tests from Bahasa Inggris, each submitted and marked at full points.</p>
+  </div>
+    <dl class="id facts">
+      <div><dt>Student</dt><dd>Muhammad Daffa Abdullah</dd></div>
+      <div><dt>NIM</dt><dd data-scr>2603044</dd></div>
+      <div><dt>Class</dt><dd>TI 1B, Teknik Informatika</dd></div>
+      <div><dt>Post tests</dt><dd data-scr>All completed</dd></div>
+      <div class="full"><dt>Result</dt><dd data-scr>100/100 on every one</dd></div>
+      <div><dt>Subject</dt><dd>Bahasa Inggris</dd></div>
+    </dl>
+  <div class="stage" id="stage">
+    <button class="fl f1" data-k="7" data-d="0.6" style="--r:-7deg;--dl:700ms" aria-label="Open Speaking and Writing"><img src="img/sw1.webp" width="473" height="1024" alt="Speaking and Writing post test, 100 of 100"></button>
+    <button class="fl f2" data-k="3" data-d="1" style="--r:6deg;--dl:850ms" aria-label="Open Technical Vocabulary"><img src="img/tv1.webp" width="461" height="1024" alt="Technical Vocabulary post test, 100 of 100"></button>
+    <button class="fl f3" data-k="6" data-d="1.6" style="--r:-1.5deg;--dl:1000ms" aria-label="Open Processor Development"><img src="img/cpu2.webp" width="461" height="1024" alt="Processor Development post test, 100 of 100"></button>
+  </div>
+</div></header>
+
+<style>
+.hs{position:relative;z-index:2;background:var(--lav)}
+.hs .st{padding-block:clamp(36px,5vw,64px) 28px}
+.hs .top{display:flex;justify-content:space-between;align-items:end;gap:12px 32px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,36px)}
+.hs h2{font-size:clamp(36px,4.6vw,60px)}
+.hs .top p{margin:0;color:var(--mut);font-size:15px;max-width:40ch}
+.rail{display:flex;gap:clamp(16px,2vw,28px);overflow-x:auto;padding-inline:max(5vw,16px);padding-bottom:16px;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,16px)}
+.rail button{flex:none;border:0;padding:0;background:none;cursor:zoom-in;text-align:left;scroll-snap-align:start}
+.rail img{height:clamp(300px,52vh,480px);width:auto;border-radius:12px;box-shadow:0 0 0 1px light-dark(rgba(40,20,120,.10),rgba(255,255,255,.08)),0 16px 34px -20px rgba(30,20,90,.5);transform:skewX(var(--sk,0deg));transition:box-shadow 200ms var(--out)}
+.rail button:hover img{box-shadow:0 0 0 2px var(--vio),0 16px 34px -20px rgba(30,20,90,.5)}
+.rail span{display:block;margin-top:12px;font-size:14px;color:var(--mut);max-width:30ch}
+.rail span b{display:block;color:var(--ink);font-weight:500}
+.prog{display:flex;align-items:center;gap:16px;font-size:14px;color:var(--mut);margin-top:12px}
+.prog i{flex:1;height:2px;background:light-dark(rgba(40,20,120,.14),rgba(255,255,255,.14));position:relative;overflow:hidden}
+.prog i::after{content:"";position:absolute;inset:0;background:var(--vio);transform-origin:left;transform:scaleX(var(--p,0))}
+.prog span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pin .hs .st{position:sticky;top:var(--navh,64px);height:calc(100svh - var(--navh,64px));display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.pin .hs .rail{overflow:visible;scroll-snap-type:none;will-change:transform}
+</style>
+<section class="hs" id="hs" aria-label="Submitted post tests"><div class="st">
+  <div class="pad"><div class="wrap top"><h2 data-type>Submissions</h2><p>Each one as it was marked. Keep scrolling to move through them, or select one to read it.</p></div></div>
+  <div class="rail" id="rail"></div>
+  <div class="pad"><div class="wrap prog" id="prog"><i></i></div></div>
+</div></section>
+
+<style>
+.mq{overflow:hidden;padding-block:clamp(28px,4vw,56px);border-bottom:1px solid var(--rule)}
+.mq div{display:flex;gap:.6em;white-space:nowrap;font:400 clamp(44px,8vw,112px)/1.05 Newsreader,serif;letter-spacing:-.03em;will-change:transform}
+.mq div+div{font-style:italic;color:var(--vio)}
+.mq em{font-style:inherit}
+.mq em,.mq s{flex:none}
+.mq s{text-decoration:none;color:var(--rule)}
+</style>
+<div class="mq" id="mq" aria-hidden="true"><div id="m1"></div><div id="m2"></div></div>
+
+<style>
+.sec{padding-block:clamp(56px,8vw,120px)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:16px 64px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.sh h2{font-size:clamp(40px,5.4vw,72px)}
+.sh p{margin:0;color:var(--mut)}
+.grp{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:0 40px;border-top:1px solid var(--ink);padding-top:14px;margin-top:40px}
+.grp:first-of-type{margin-top:0}
+.grp h3{font-size:26px;padding-top:6px}
+.grp h3 small{display:block;font:14px Geist,sans-serif;color:var(--mut);margin-top:8px;letter-spacing:0}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) auto;gap:8px 32px;align-items:baseline;width:100%;padding:18px 0;border:0;border-bottom:1px solid var(--rule);background:none;text-align:left;cursor:pointer;position:relative;isolation:isolate}
+.rows li:last-child .row{border-bottom:0}
+.row::before{content:"";position:absolute;left:-12px;right:-12px;top:0;bottom:0;background:var(--lav);border-radius:10px;opacity:0;transform:scaleY(.6);transition:opacity 200ms var(--out),transform 200ms var(--out);z-index:-1}
+.row:hover::before,.row:focus-visible::before{opacity:1;transform:none}
+.row .t{font:400 22px/1.2 Newsreader,serif;letter-spacing:-.01em;transition:transform 200ms var(--out)}
+.row:hover .t{transform:translateX(8px)}
+.row .t em{display:block;font:14px Geist,sans-serif;font-style:normal;color:var(--mut);margin-top:4px;letter-spacing:0}
+.row .q{font-size:15px;color:var(--mut)}
+.row .q b{display:block;color:var(--ok);font-weight:500;margin-top:2px}
+.row .s{font-size:15px;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px;color:var(--ok)}
+.row .th{display:none}
+.tyjs .grp .row{opacity:0;transform:translateY(18px)}
+.grp.in .row{animation:rw 600ms var(--out) forwards;animation-delay:calc(var(--i)*90ms)}
+@keyframes rw{to{opacity:1;transform:none}}
+.tyjs .grp .s path{stroke-dasharray:24;stroke-dashoffset:24}
+.grp.in .s path{animation:dw 400ms var(--out) forwards;animation-delay:calc(var(--i)*90ms + 350ms)}
+@keyframes dw{to{stroke-dashoffset:0}}
+.tyjs .grp h3{opacity:0;transform:translateX(-12px)}
+.grp.in h3{animation:rw 600ms var(--out) forwards}
+.tyjs .term .pr,.tyjs .term>p:not(.pr),.tyjs .term cite{opacity:0;transform:translateY(8px)}
+.term.in .pr,.term.in>p:not(.pr),.term.in cite{animation:rw 500ms var(--out) forwards}
+.term.in>p:not(.pr){animation-delay:150ms}.term.in cite{animation-delay:var(--cd,1200ms)}
+.peek{position:fixed;left:0;top:0;z-index:40;width:220px;pointer-events:none;will-change:transform}
+.peek div{border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 24px 48px -20px rgba(20,10,60,.55);opacity:0;transform:scale(.85) rotate(-4deg);transition:opacity 200ms var(--out),transform 300ms var(--out)}
+.peek.on div{opacity:1;transform:scale(1) rotate(var(--rot,0deg))}
+.peek img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
+@media(hover:none),(max-width:760px){.peek{display:none}}
+@media(max-width:860px){.sh,.grp{grid-template-columns:minmax(0,1fr)}.grp h3{margin-bottom:6px}}
+@media(max-width:640px){.row{grid-template-columns:72px minmax(0,1fr);gap:4px 16px}.row .th{display:block;grid-row:span 3;width:72px;border-radius:8px;aspect-ratio:3/4;object-fit:cover;object-position:top;box-shadow:0 0 0 1px var(--rule)}.row .s{grid-column:2}}
+</style>
+<section class="sec pad" id="work"><div class="wrap">
+  <div class="sh"><h2 data-type>Index of work</h2><p>Grouped by what each post test covered. Each row shows a question I answered. Select a row to see the full submission.</p></div>
+  <div id="index"></div>
+</div></section>
+<div class="peek" id="peek" aria-hidden="true"><div><img alt="" id="peekImg"></div></div>
+
+<style>
+.glo{background:var(--lav)}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px}
+.term{padding:28px 0 32px;border-top:1px solid var(--ink)}
+.term h3{font-size:clamp(30px,3vw,40px)}
+.term .pr{margin:8px 0 14px;color:var(--mut);font:italic 18px Newsreader,serif}
+.term p{margin:0 0 14px;max-width:52ch}
+.term blockquote{margin:0;padding-left:16px;border-left:2px solid var(--vio);font:italic 19px/1.45 Newsreader,serif;max-width:48ch}
+.term .qt{display:block}
+.entry .ty{white-space:nowrap}
+.term blockquote cite{display:block;font:13px Geist,sans-serif;font-style:normal;color:var(--mut);margin-top:6px}
+@media(max-width:760px){.terms{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec pad glo" id="glossary"><div class="wrap">
+  <div class="sh"><h2 data-type>Glossary</h2><p>Four terms that sum up the course, each with an example taken from the post tests.</p></div>
+  <div class="terms">
+    <article class="term"><h3>past continuous</h3><p class="pr">/pɑːst kənˈtɪn.ju.əs/ <span>noun</span></p><p>A tense for an action in progress at a moment in the past, often running alongside another one. One of the tenses practised with the passive voice.</p><blockquote><span class="qt">While Sarah was doing her homework, her brother was playing the guitar.</span><cite>Past Tenses and Passive Voice, question 1</cite></blockquote></article>
+    <article class="term"><h3>technical vocabulary</h3><p class="pr">/ˈtek.nɪ.kəl vəˈkæb.jə.lər.i/ <span>noun</span></p><p>Specialised words used in a particular field, profession or industry, such as IT, engineering or medicine.</p><blockquote><span class="qt">Technical vocabulary is most commonly used in a specific field or profession.</span><cite>Technical Vocabulary, Materi 11, question 1</cite></blockquote></article>
+    <article class="term"><h3>Von Neumann bottleneck</h3><p class="pr">/vɒn ˈnɔɪ.mən ˈbɒt.əl.nek/ <span>noun</span></p><p>The limit on processing throughput caused by data moving between the CPU and memory. Read in English as part of processor history.</p><blockquote><span class="qt">Data transfer speeds between the CPU and memory limit processing throughput.</span><cite>Processor Development, question 1</cite></blockquote></article>
+    <article class="term"><h3>productive skills</h3><p class="pr">/prəˈdʌk.tɪv skɪlz/ <span>noun</span></p><p>Speaking and writing: the skills where a learner produces language rather than only receiving it.</p><blockquote><span class="qt">Speaking and writing are called productive skills because learners…</span><cite>Speaking and Writing, question 1</cite></blockquote></article>
+  </div>
+</div></section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:start}
+.about h2{font-size:clamp(40px,5.4vw,72px)}
+.about p{margin:0 0 14px;max-width:56ch;font-size:17px}
+footer{border-top:1px solid var(--rule);padding-block:24px;font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--ink);text-decoration:none}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec pad about" id="about"><div class="wrap">
+  <h2 data-type>About this record</h2>
+  <div>
+    <p>These are the post tests I completed for Bahasa Inggris in my first semester of Teknik Informatika, class TI 1B. Most were written by the presentation groups in my class, so each one checked a different chapter.</p>
+    <p>Every screenshot is my own submission, kept as proof of the mark shown.</p>
+  </div>
+</div>
+</section>
+<footer class="pad"><div class="wrap"><span>Muhammad Daffa Abdullah, English portfolio 2026</span><a href="#top" id="totop">Back to top</a></div></footer>
+
+<style>
+dialog.dr{margin:0 0 0 auto;height:100%;max-height:100%;width:min(520px,100vw);max-width:100vw;border:0;padding:0;background:var(--pane);color:var(--ink);box-shadow:-1px 0 0 var(--rule)}
+dialog.dr::backdrop{background:rgba(10,12,30,.5)}
+dialog.dr[open]{animation:sl 300ms var(--out)}
+dialog.dr[open]::backdrop{animation:fd 200ms var(--out)}
+dialog.dr.out{animation:slo 150ms var(--in) forwards}
+dialog.dr.out::backdrop{animation:fdo 150ms var(--in) forwards}
+@keyframes sl{from{transform:translateX(60px);opacity:0}}
+@keyframes slo{to{transform:translateX(60px);opacity:0}}
+@keyframes fd{from{opacity:0}}
+@keyframes fdo{to{opacity:0}}
+.dr .in{display:flex;flex-direction:column;height:100%}
+.dr header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--rule)}
+.dr header span{font-size:14px;color:var(--mut)}
+.dr .bd{overflow-y:auto;padding:24px 20px 32px;flex:1;overscroll-behavior:contain}
+.dr .bd>*{animation:fu 300ms var(--out) both}
+.dr .bd>*:nth-child(2){animation-delay:40ms}.dr .bd>*:nth-child(3){animation-delay:80ms}.dr .bd>*:nth-child(4){animation-delay:120ms}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}}
+.dr h3{font-size:34px;margin-bottom:6px}
+.dr .m{color:var(--mut);font-size:15px;margin:0 0 20px}
+.dr .qa{border-top:1px solid var(--ink);padding-top:14px;margin-bottom:24px}
+.dr .qa p{margin:0}
+.dr .qa b{display:flex;gap:8px;color:var(--ok);font-weight:500;margin-top:6px}
+.dr .qa svg{flex:none;margin-top:4px}
+.dr .pics{display:grid;gap:16px;background:var(--lav);padding:16px;border-radius:12px}
+.dr .pics img{border-radius:8px;width:100%;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.dr footer{display:flex;gap:8px;padding:12px 20px;border-top:1px solid var(--rule)}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--pane);cursor:pointer;font-size:15px;font-weight:500;transition:border-color 150ms var(--out)}
+.btn:hover{border-color:var(--ink)}
+.btn.x{width:44px;padding:0;display:grid;place-items:center}
+</style>
+<dialog class="dr" id="dr" aria-labelledby="drt"><div class="in">
+  <header><span id="drc"></span><button class="btn x" id="drx" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="bd" id="drb" data-lenis-prevent></div>
+  <footer><button class="btn" id="drp1">Previous post test</button><button class="btn" id="drn1">Next post test</button></footer>
+</div></dialog>
+
+<script src="js/lenis.min.js"></script>
+<script>
+{
+const G=["Grammar","Vocabulary","English for IT","Speaking and writing"];
+const GD=["Tenses and the passive voice","Words of a field","Reading on processors","The productive skills"];
+const Q=[
+ {t:"Past Tenses and Passive Voice",g:0,m:"Materi 2, group 4",img:[["gr1",640,784]],q:"While Sarah ___ her homework, her brother was playing the guitar.",a:"was doing"},
+ {t:"Present Tense and Passive Voice",g:0,m:"Materi 3, group 2",img:[["gr2",640,880]],q:"Which sentence is a negative sentence in the Simple Present Tense?",a:"My bestfriend doesn't love you."},
+ {t:"Simple Future Tense and Passive Voice",g:0,m:"Grammar post test",img:[["gr3",640,900]],q:"What is the most common auxiliary verb in the Simple Future Tense?",a:"Will"},
+ {t:"Technical Vocabulary",g:1,m:"Meeting 10",img:[["tv1",461,1024]],q:"What is technical vocabulary?",a:"Specialized words used in a particular field"},
+ {t:"Technical Vocabulary",g:1,m:"Vocabulary post test",img:[["tv2",461,1024]],q:"Technical vocabulary refers to…",a:"Specialized words used in a particular field, profession, or industry"},
+ {t:"Technical Vocabulary",g:1,m:"Materi 11, group 5",img:[["tv3",473,1024]],q:"Technical vocabulary is most commonly used in…",a:"A specific field or profession, such as IT, engineering, or medicine"},
+ {t:"Theoretical Foundations and Evolution of Processor Development",g:2,m:"Group 10, two screenshots",img:[["cpu1",640,862],["cpu2",461,1024]],q:"What is the primary issue caused by the Von Neumann Architecture?",a:"Data transfer speeds between the CPU and memory limit processing throughput"},
+ {t:"Speaking and Writing",g:3,m:"Speaking and writing post test",img:[["sw1",473,1024]],q:"Why are speaking and writing called productive skills?"},
+ {t:"Materi Speaking and Writing",g:3,m:"Group 8",img:[["sw2",473,1024]],q:"What is speaking?"},
+ {t:"Post Test: Speaking and Writing",g:3,m:"Materi 13",img:[["sw3",473,1024]],q:"Post-test covering the whole of Materi 13."}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const src=k=>"img/"+k+".webp";
+const tick='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>';
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* rail */
+const rail=document.getElementById("rail");
+rail.innerHTML=Q.map((x,k)=>{const [f,w,h]=x.img[x.img.length-1];return `<button data-k="${k}" aria-label="Open ${esc(x.t)}"><img src="${src(f)}" width="${w}" height="${h}" alt="Screenshot of the ${esc(x.t)} post test, marked 100 of 100" loading="${k<4?"eager":"lazy"}"><span><b>${esc(x.t)}</b>${esc(G[x.g])}</span></button>`}).join("");
+
+/* index */
+document.getElementById("index").innerHTML=G.map((g,gi)=>{const it=Q.map((x,k)=>({x,k})).filter(o=>o.x.g===gi);
+ return `<div class="grp"><h3>${esc(g)}<small>${esc(GD[gi])}, ${it.length} ${it.length>1?"post tests":"post test"}</small></h3><ul class="rows">${it.map(({x,k},n)=>`<li><button class="row" data-k="${k}" style="--i:${n}"><img class="th" src="${src(x.img[0][0])}" alt="" loading="lazy"><span class="t">${esc(x.t)}<em>${esc(x.m)}</em></span><span class="q">${esc(x.q)}${x.a?`<b>${esc(x.a)}</b>`:""}</span><span class="s">${tick}100/100</span></button></li>`).join("")}</ul></div>`}).join("");
+
+/* marquee */
+const words=["past continuous","technical vocabulary","passive voice","Von Neumann bottleneck","productive skills","simple future"];
+const line=a=>Array(3).fill(a.map(w=>`<em>${esc(w)}</em>`).join("<s>/</s>")).join("<s>/</s>");
+const m1=document.getElementById("m1"),m2=document.getElementById("m2");
+m1.innerHTML=line(words);m2.innerHTML=line([...words].reverse());
+
+/* drawer */
+const dr=document.getElementById("dr"),drb=document.getElementById("drb");let cur=0,lenis=null;
+const show=k=>{cur=(k+Q.length)%Q.length;const x=Q[cur];
+ document.getElementById("drc").textContent=G[x.g];
+ drb.innerHTML=`<h3 id="drt">${esc(x.t)}</h3><p class="m">${esc(x.m)}. Marked 100/100.</p><div class="qa"><p>${esc(x.q)}</p>${x.a?`<b>${tick}${esc(x.a)}</b>`:""}</div><div class="pics">${x.img.map(([f,w,h])=>`<img src="${src(f)}" width="${w}" height="${h}" alt="Full screenshot of ${esc(x.t)}">`).join("")}</div>`;
+ drb.scrollTop=0};
+const open=k=>{peek.classList.remove("on");show(k);if(!dr.open){dr.classList.remove("out");dr.showModal();lenis&&lenis.stop()}};
+const close=()=>{if(!dr.open)return;const done=()=>{dr.close();dr.classList.remove("out");lenis&&lenis.start()};if(RM){done();return}dr.classList.add("out");setTimeout(done,150)};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)open(+b.dataset.k)});
+document.getElementById("drx").onclick=close;
+document.getElementById("drp1").onclick=()=>show(cur-1);
+document.getElementById("drn1").onclick=()=>show(cur+1);
+dr.addEventListener("cancel",e=>{e.preventDefault();close()});
+dr.addEventListener("click",e=>{if(e.target===dr)close()});
+dr.addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
+
+/* peek follows the cursor with a trailing ease */
+const peek=document.getElementById("peek"),pi=document.getElementById("peekImg"),idx=document.getElementById("index");
+const pk={x:0,y:0,tx:0,ty:0,vx:0};
+idx.addEventListener("pointermove",e=>{const r=e.target.closest(".row");if(!r){peek.classList.remove("on");return}
+ const s=src(Q[+r.dataset.k].img[0][0]);if(pi.getAttribute("src")!==s)pi.src=s;
+ pk.tx=Math.min(e.clientX+28,innerWidth-236);pk.ty=clamp(e.clientY-150,72,innerHeight-320);
+ if(!peek.classList.contains("on")){pk.x=pk.tx;pk.y=pk.ty}peek.classList.add("on")});
+idx.addEventListener("pointerleave",()=>peek.classList.remove("on"));
+
+/* hero parallax */
+const stage=document.getElementById("stage"),fls=[...stage.querySelectorAll(".fl")];
+const mp={x:0,y:0,tx:0,ty:0};
+document.getElementById("top").addEventListener("pointermove",e=>{mp.tx=e.clientX/innerWidth*2-1;mp.ty=e.clientY/innerHeight*2-1});
+
+/* pinned horizontal strip */
+const nav=document.getElementById("nav"),hs=document.getElementById("hs"),prog=document.getElementById("prog");
+const pin=!RM;let len=0,sk=0;
+if(pin)document.documentElement.classList.add("pin");
+const measure=()=>{if(!pin)return;const last=rail.lastElementChild;
+ len=Math.max(0,last.offsetLeft+last.offsetWidth+parseFloat(getComputedStyle(rail).paddingRight)-innerWidth);
+ const nh=nav.offsetHeight;document.documentElement.style.setProperty("--navh",nh+"px");hs.style.height=(len+innerHeight-nh)+"px"};
+addEventListener("resize",measure);addEventListener("load",measure);measure();
+
+/* scroll-linked pieces */
+const bar=document.getElementById("bar"),mq=document.getElementById("mq");
+let vel=0;
+const tick2=()=>{
+ const y=scrollY,H=innerHeight;
+ nav.classList.toggle("sc",y>8);
+ const max=document.documentElement.scrollHeight-H;bar.style.transform=`scaleX(${max>0?y/max:0})`;
+ if(!RM){
+  mp.x=lerp(mp.x,mp.tx,.08);mp.y=lerp(mp.y,mp.ty,.08);
+  for(const f of fls){const d=+f.dataset.d;f.style.transform=`translate3d(${mp.x*d*-14}px,${mp.y*d*-12-y*d*.12}px,0)`}
+  let p=0;if(pin){const top=hs.offsetTop;p=clamp((y-top+nav.offsetHeight)/(len||1),0,1);rail.style.transform=`translate3d(${-p*len}px,0,0)`}
+  else p=rail.scrollLeft/Math.max(1,rail.scrollWidth-rail.clientWidth);
+  sk=lerp(sk,clamp(-vel*.25,-6,6),.12);rail.style.setProperty("--sk",sk.toFixed(2)+"deg");
+  prog.style.setProperty("--p",p.toFixed(4));
+  const r=mq.getBoundingClientRect();if(r.bottom>0&&r.top<H){const o=(H-r.top)*.35;m1.style.transform=`translate3d(${-o}px,0,0)`;m2.style.transform=`translate3d(${o-m2.scrollWidth/3}px,0,0)`}
+  pk.x=lerp(pk.x,pk.tx,.18);pk.y=lerp(pk.y,pk.ty,.18);pk.vx=lerp(pk.vx,pk.tx-pk.x,.2);
+  peek.style.transform=`translate3d(${pk.x}px,${pk.y}px,0)`;peek.style.setProperty("--rot",clamp(pk.vx*.12,-10,10).toFixed(2)+"deg");
+ } else {const p=rail.scrollLeft/Math.max(1,rail.scrollWidth-rail.clientWidth);prog.style.setProperty("--p",p);
+  peek.style.transform=`translate3d(${pk.tx}px,${pk.ty}px,0)`}
+};
+
+/* typing */
+const prep=el=>{const txt=el.dataset.type||el.textContent.trim();el.dataset.type=txt;el.classList.add("tw");el.innerHTML=`<span class="gh">${esc(txt)}</span><span class="ty" aria-hidden="true"></span>`;return el};
+const type=(el,ms,delay=0,keep=false)=>new Promise(res=>{const txt=el.dataset.type,ty=el.querySelector(".ty");let i=0;
+ setTimeout(()=>{ty.classList.add("on");(function st(){ty.textContent=txt.slice(0,++i);
+  if(i<txt.length)setTimeout(st,ms*(txt[i-1]===" "?1.8:1)*(.55+Math.random()*.9));
+  else{if(!keep)setTimeout(()=>ty.classList.add("done"),700);res()}})()},delay)});
+const scr=(el,delay)=>{prep(el);const txt=el.dataset.type,ty=el.querySelector(".ty"),ch="ABCDEFGHKLMNPRSTUVWXYZ0123456789/";let f=0;
+ setTimeout(function s(){f++;ty.textContent=[...txt].map((c,i)=>c===" "?" ":i>=f?"":i<f-7?c:ch[Math.random()*ch.length|0]).join("");if(f<txt.length+8)setTimeout(s,38)},delay)};
+if(!RM){
+ document.documentElement.classList.add("tyjs");
+ const ent=prep(document.getElementById("ent")),h1a=prep(document.getElementById("h1a")),h1b=prep(document.getElementById("h1b"));
+ const def=document.getElementById("def");
+ def.innerHTML=def.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w" style="--i:${i}">${esc(w)}</span>`).join(" ");
+ type(ent,70,150).then(()=>type(h1a,85,150)).then(()=>type(h1b,70,120,true)).then(()=>{def.classList.add("go");setTimeout(()=>h1b.querySelector(".ty").classList.add("done"),2600)});
+ document.querySelectorAll("[data-scr]").forEach((el,i)=>scr(el,900+i*220));
+ const hs2=[...document.querySelectorAll("h2[data-type]")].map(prep);
+ const terms=[...document.querySelectorAll(".term")];
+ for(const t of terms){prep(t.querySelector("h3"));prep(t.querySelector(".qt"))}
+ const seen=new WeakSet();
+ const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting||seen.has(e.target))continue;seen.add(e.target);io.unobserve(e.target);const el=e.target;
+  if(el.tagName==="H2")type(el,55);
+  else if(el.classList.contains("grp"))el.classList.add("in");
+  else if(el.classList.contains("term")){el.classList.add("in");const q=el.querySelector(".qt");el.style.setProperty("--cd",(500+q.dataset.type.length*22)+"ms");type(el.querySelector("h3"),55).then(()=>type(q,18,100))}}},{rootMargin:"0px 0px -12% 0px",threshold:.15});
+ [...hs2,...document.querySelectorAll(".grp"),...terms].forEach(el=>io.observe(el));
+}
+
+if(!RM&&window.Lenis){
+ lenis=new Lenis({lerp:.09,smoothWheel:true,wheelMultiplier:1});
+ lenis.on("scroll",e=>{vel=e.velocity||0});
+ const raf=t=>{lenis.raf(t);tick2();requestAnimationFrame(raf)};requestAnimationFrame(raf);
+ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute("href");const el=id==="#top"?0:document.querySelector(id);if(el===null)return;e.preventDefault();lenis.scrollTo(el,{offset:id==="#top"?0:-64,duration:1.4})});
+} else {
+ let last=scrollY;const raf=()=>{vel=scrollY-last;last=scrollY;tick2();requestAnimationFrame(raf)};requestAnimationFrame(raf);
+ rail.addEventListener("scroll",tick2,{passive:true});
+}
+}
+</script>
+</body>
+</html>
