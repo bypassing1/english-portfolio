@@ -10,7 +10,7 @@
 <style>
 /* VOICE everyday, quietly proud: a student's record set like a good reference book
    IDEA a dictionary: the portfolio is an entry, each post test is indexed, each lesson becomes a glossary term
-   PICTURE the real submissions, layered in depth in the hero, then sliding past in a pinned strip as the page scrolls
+   PICTURE Daffa standing in a violet arch in front of a giant "English," with his post tests peeking out around him
    COLOUR white paper, ink #121826, forms-violet #5a3fd6 for the course's hand, answer green #188038 only for correct answers
    TYPE Newsreader (display, italic for phonetics) + Geist (interface and body)
    LAYOUT laptop: headline and facts left, floating screenshots right; phone: headline, screenshots, facts in one column */
@@ -52,59 +52,88 @@ button{font:inherit;color:inherit}
 </div><i class="bar" id="bar"></i></nav>
 
 <style>
-.hero{padding-block:clamp(32px,5vw,72px) clamp(40px,6vw,96px);overflow-x:clip;position:relative;z-index:1}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"t s" "f s";gap:0 48px;align-items:end}
-.txt{grid-area:t}.facts{grid-area:f;align-self:start}.stage{grid-area:s;align-self:center}
-.entry{font-size:clamp(17px,1.6vw,20px);margin:0 0 clamp(16px,2vw,28px);color:var(--mut)}
+.hero{position:relative;z-index:1;overflow:clip}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(320px,34vw,480px)) minmax(0,1fr);grid-template-areas:"e s r" "t s r";grid-template-rows:auto 1fr;column-gap:clamp(24px,3.4vw,56px);min-height:clamp(660px,calc(100svh - 64px),920px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ent{grid-area:e;z-index:5;padding-top:clamp(20px,3vw,40px)}
+.entry{font-size:clamp(17px,1.5vw,20px);margin:0;color:var(--mut)}
 .entry b{font:500 1.15em Newsreader,serif;color:var(--ink)}
-.entry i{font-family:Newsreader,serif;margin-left:.5em}
-.hero h1{font-size:clamp(52px,7.6vw,116px);line-height:.92;letter-spacing:-.035em}
-#h1a,#h1b{display:block}
-#h1b{color:var(--mut)}
-.entry i{animation:fi 500ms var(--out) both;animation-delay:500ms}
+.entry i{font-family:Newsreader,serif;margin-left:.5em;animation:fi 500ms var(--out) both;animation-delay:500ms}
 .entry i+i{animation-delay:650ms}
 @keyframes fi{from{opacity:0;transform:translateY(4px)}}
-.tyjs .def .w{display:inline-block;opacity:0}
+.txt{grid-area:t;align-self:end;z-index:5;padding-bottom:clamp(32px,4vw,56px)}
+.sub{display:block;font:italic 400 clamp(40px,4.2vw,64px)/1 Newsreader,serif;letter-spacing:-.03em;margin:0 0 18px}
+.def{font-size:clamp(16px,1.3vw,18px);max-width:34ch;margin:0;color:var(--mut)}
+.tyjs .def .w{display:inline-block;opacity:0;transform:translateY(.45em)}
 .def.go .w{animation:wd 500ms var(--out) forwards;animation-delay:calc(var(--i)*28ms)}
 @keyframes wd{to{opacity:1;transform:none}}
-.tyjs .def .w{transform:translateY(.45em)}
-.def{font-size:clamp(17px,1.5vw,19px);max-width:42ch;margin:clamp(18px,2.4vw,28px) 0 clamp(24px,3vw,36px)}
-.id{margin:0;border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;max-width:560px}
-.id div{padding:11px 0;border-bottom:1px solid var(--rule);font-size:15px}
-.id dt{color:var(--mut);font-size:13px}
+.rc{grid-area:r;align-self:end;justify-self:end;z-index:5;padding-bottom:clamp(32px,4vw,56px);width:min(100%,300px)}
+.id{margin:0;background:var(--ink);color:#fff;border-radius:18px;padding:6px 20px;box-shadow:0 24px 48px -28px rgba(20,16,60,.6)}
+.id div{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:15px}
+.id div:last-child{border:0}
+.id dt{color:#a9aec4;font-size:13px}
 .id dd{margin:0;font-weight:500}
-.id .full dd{color:var(--ok)}
-.stage{position:relative;height:clamp(440px,48vw,640px)}
-.fl{position:absolute;padding:0;border:0;background:none;cursor:zoom-in;will-change:transform}
-.fl img{width:100%;border-radius:14px;box-shadow:0 0 0 1px light-dark(rgba(40,20,120,.10),rgba(255,255,255,.08)),0 30px 60px -30px rgba(30,20,90,.55);transform:rotate(var(--r));animation:pop 900ms var(--out) both;animation-delay:var(--dl);transition:transform 300ms var(--out)}
-.fl:hover img{transform:rotate(0deg) scale(1.03)}
-@keyframes pop{from{opacity:0;transform:translateY(60px) rotate(0deg) scale(.94)}}
-.f1{left:0;top:10%;width:40%;z-index:1}
-.f2{right:0;top:0;width:40%;z-index:2}
-.f3{left:27%;top:24%;width:46%;z-index:3}
-.lab{position:absolute;left:0;bottom:0;font-size:14px;color:var(--mut)}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "s" "f"}.stage{height:clamp(380px,100vw,560px);margin-bottom:32px}}
-@media(max-width:480px){.id{grid-template-columns:minmax(0,1fr)}}
+.id .full dd{color:#8ee6a8}
+.stage{grid-area:s;position:relative;min-height:560px}
+.word{position:absolute;left:50%;top:clamp(12px,3.5%,44px);z-index:2;pointer-events:none;will-change:transform}
+.word b{display:block;translate:-50% 0;font:400 clamp(110px,19.5vw,310px)/.8 Newsreader,serif;letter-spacing:-.055em;white-space:nowrap;color:var(--ink)}
+.arch{position:absolute;left:0;right:0;bottom:0;top:25%;z-index:1;will-change:transform}
+.arch i{display:block;height:100%;border-radius:999px 999px 0 0;background:linear-gradient(180deg,#7b63f2 0%,#5a3fd6 55%,#4329bd 100%);position:relative;overflow:hidden;animation:ar 1000ms var(--out) both}
+.arch i::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.28) 1.3px,transparent 1.8px);background-size:15px 15px;-webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%)}
+.arch i::after{content:"";position:absolute;inset:16px 16px -2px;border:1.5px solid rgba(255,255,255,.3);border-bottom:0;border-radius:999px 999px 0 0}
+@keyframes ar{from{transform:translateY(35%);opacity:0}}
+.me{position:absolute;bottom:0;left:50%;height:95%;z-index:3;will-change:transform;pointer-events:none}
+.me img{height:100%;width:auto;max-width:none;translate:-50% 0;animation:mi 1100ms var(--out) both;animation-delay:250ms}
+@keyframes mi{from{opacity:0;transform:translateY(7%)}}
+.fl{position:absolute;padding:0;border:0;background:none;cursor:zoom-in;will-change:transform;z-index:1}
+.fl img{width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(40,20,120,.10),0 26px 50px -26px rgba(30,20,90,.6);transform:rotate(var(--r));animation:pop 900ms var(--out) both;animation-delay:var(--dl);transition:transform 300ms var(--out)}
+.fl:hover img{transform:rotate(0deg) scale(1.05)}
+@keyframes pop{from{opacity:0;transform:translateY(60px) rotate(0deg) scale(.9)}}
+.f1{left:-19%;top:15%;width:33%}
+.f2{right:-21%;top:9%;width:33%}
+.f3{left:-12%;bottom:10%;width:28%;z-index:4}
+.badge{position:absolute;right:-7%;top:52%;width:clamp(104px,9vw,132px);aspect-ratio:1;z-index:4;will-change:transform}
+.badge>div{width:100%;height:100%;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--rule),0 18px 36px -20px rgba(20,16,60,.5);display:grid;place-items:center;position:relative;animation:bd 900ms var(--out) both;animation-delay:1300ms}
+@keyframes bd{from{opacity:0;transform:scale(.6) rotate(-90deg)}}
+.badge svg{position:absolute;inset:0;width:100%;height:100%}
+.badge text{font:500 10.5px Geist,sans-serif;letter-spacing:.06em;fill:var(--ink)}
+.badge b{font:500 clamp(26px,2.4vw,34px)/1 Newsreader,serif;letter-spacing:-.03em;color:var(--vio);text-align:center}
+.badge b small{display:block;font:12px Geist,sans-serif;letter-spacing:0;color:var(--mut);margin-top:2px}
+@media(max-width:1000px){
+.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"e" "s" "t" "r";grid-template-rows:none;min-height:0}
+.stage{width:min(100%,440px);justify-self:center;min-height:0;height:clamp(500px,128vw,640px);margin-top:12px}
+.word b{font-size:clamp(96px,27vw,240px)}
+.txt{padding:28px 0 20px}.rc{justify-self:stretch;width:auto;padding-bottom:40px}
+.def{max-width:52ch}
+.id{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}.id div:nth-last-child(2){border:0}
+}
+@media(max-width:480px){.id{grid-template-columns:minmax(0,1fr)}.id div:nth-last-child(2){border-bottom:1px solid rgba(255,255,255,.14)}
+.f1{left:-8%;width:31%}.f2{right:-8%;width:31%}.f3{left:-4%;width:26%}.badge{right:-2%}
+}
 </style>
 <header class="hero pad" id="top"><div class="wrap">
-  <div class="txt">
-    <p class="entry"><b id="ent">portfolio</b><i>/pɔːtˈfəʊ.li.əʊ/</i><i>noun</i></p>
-    <h1><span id="h1a">English,</span><span id="h1b">first semester.</span></h1>
-    <p class="def" id="def">A collection of work that shows what someone learned. Here: my post tests from Bahasa Inggris, each submitted and marked at full points.</p>
-  </div>
-    <dl class="id facts">
-      <div><dt>Student</dt><dd>Muhammad Daffa Abdullah</dd></div>
-      <div><dt>NIM</dt><dd data-scr>2603044</dd></div>
-      <div><dt>Class</dt><dd>TI 1B, Teknik Informatika</dd></div>
-      <div><dt>Post tests</dt><dd data-scr>All completed</dd></div>
-      <div class="full"><dt>Result</dt><dd data-scr>100/100 on every one</dd></div>
-      <div><dt>Subject</dt><dd>Bahasa Inggris</dd></div>
-    </dl>
+  <h1 class="sr">English, first semester: Muhammad Daffa Abdullah's portfolio</h1>
+  <div class="ent"><p class="entry"><b id="ent">portfolio</b><i>/pɔːtˈfəʊ.li.əʊ/</i><i>noun</i></p></div>
   <div class="stage" id="stage">
-    <button class="fl f1" data-k="7" data-d="0.6" style="--r:-7deg;--dl:700ms" aria-label="Open Speaking and Writing"><img src="img/sw1.webp" width="473" height="1024" alt="Speaking and Writing post test, 100 of 100"></button>
-    <button class="fl f2" data-k="3" data-d="1" style="--r:6deg;--dl:850ms" aria-label="Open Technical Vocabulary"><img src="img/tv1.webp" width="461" height="1024" alt="Technical Vocabulary post test, 100 of 100"></button>
-    <button class="fl f3" data-k="6" data-d="1.6" style="--r:-1.5deg;--dl:1000ms" aria-label="Open Processor Development"><img src="img/cpu2.webp" width="461" height="1024" alt="Processor Development post test, 100 of 100"></button>
+    <div class="arch" id="arch"><i></i></div>
+    <div class="word" id="word" aria-hidden="true"><b id="h1a">English,</b></div>
+    <button class="fl f1" data-k="7" data-d="0.8" style="--r:-11deg;--dl:700ms" aria-label="Open Speaking and Writing"><img src="img/sw1.webp" width="473" height="1024" alt="Speaking and Writing post test, 100 of 100"></button>
+    <button class="fl f2" data-k="3" data-d="1.1" style="--r:9deg;--dl:850ms" aria-label="Open Technical Vocabulary"><img src="img/tv1.webp" width="461" height="1024" alt="Technical Vocabulary post test, 100 of 100"></button>
+    <div class="me" id="me"><img src="img/me.webp" width="477" height="1100" alt="Muhammad Daffa Abdullah"></div>
+    <button class="fl f3" data-k="6" data-d="1.6" style="--r:-4deg;--dl:1000ms" aria-label="Open Processor Development"><img src="img/cpu2.webp" width="461" height="1024" alt="Processor Development post test, 100 of 100"></button>
+    <div class="badge" id="badge" aria-hidden="true"><div>
+      <svg viewBox="0 0 120 120"><defs><path id="ring" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#ring">BAHASA INGGRIS ✦ TI 1B ✦ POST TESTS ✦ 2026 ✦</textPath></text></svg>
+      <b>100<small>on every one</small></b>
+    </div></div>
   </div>
+  <div class="txt"><p class="sub" aria-hidden="true" id="h1b">first semester.</p>
+    <p class="def" id="def">A collection of work that shows what someone learned. Here: my post tests from Bahasa Inggris, each submitted and marked at full points.</p></div>
+  <div class="rc"><dl class="id facts">
+    <div><dt>Student</dt><dd>Muhammad Daffa Abdullah</dd></div>
+    <div><dt>NIM</dt><dd data-scr>2603044</dd></div>
+    <div><dt>Class</dt><dd>TI 1B, Teknik Informatika</dd></div>
+    <div class="full"><dt>Result</dt><dd data-scr>100/100 on every post test</dd></div>
+  </dl></div>
 </div></header>
 
 <style>
@@ -330,7 +359,7 @@ idx.addEventListener("pointermove",e=>{const r=e.target.closest(".row");if(!r){p
 idx.addEventListener("pointerleave",()=>peek.classList.remove("on"));
 
 /* hero parallax */
-const stage=document.getElementById("stage"),fls=[...stage.querySelectorAll(".fl")];
+const stage=document.getElementById("stage"),fls=[...stage.querySelectorAll(".fl")],wordEl=document.getElementById("word"),meEl=document.getElementById("me"),archEl=document.getElementById("arch"),badge=document.getElementById("badge");
 const mp={x:0,y:0,tx:0,ty:0};
 document.getElementById("top").addEventListener("pointermove",e=>{mp.tx=e.clientX/innerWidth*2-1;mp.ty=e.clientY/innerHeight*2-1});
 
@@ -352,7 +381,8 @@ const tick2=()=>{
  const max=document.documentElement.scrollHeight-H;bar.style.transform=`scaleX(${max>0?y/max:0})`;
  if(!RM){
   mp.x=lerp(mp.x,mp.tx,.08);mp.y=lerp(mp.y,mp.ty,.08);
-  for(const f of fls){const d=+f.dataset.d;f.style.transform=`translate3d(${mp.x*d*-14}px,${mp.y*d*-12-y*d*.12}px,0)`}
+  for(const f of fls){const d=+f.dataset.d;f.style.transform=`translate3d(${mp.x*d*-16}px,${mp.y*d*-12-y*d*.14}px,0)`}
+  wordEl.style.transform=`translate3d(${mp.x*-22}px,${y*.32+mp.y*-6}px,0)`;meEl.style.transform=`translate3d(${mp.x*8}px,${-y*.05}px,0)`;archEl.style.transform=`translate3d(${mp.x*4}px,${y*.12}px,0)`;badge.style.transform=`rotate(${y*.35+mp.x*14}deg)`;
   let p=0;if(pin){const top=hs.offsetTop;p=clamp((y-top+nav.offsetHeight)/(len||1),0,1);rail.style.transform=`translate3d(${-p*len}px,0,0)`}
   else p=rail.scrollLeft/Math.max(1,rail.scrollWidth-rail.clientWidth);
   sk=lerp(sk,clamp(-vel*.25,-6,6),.12);rail.style.setProperty("--sk",sk.toFixed(2)+"deg");
@@ -377,7 +407,7 @@ if(!RM){
  const ent=prep(document.getElementById("ent")),h1a=prep(document.getElementById("h1a")),h1b=prep(document.getElementById("h1b"));
  const def=document.getElementById("def");
  def.innerHTML=def.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w" style="--i:${i}">${esc(w)}</span>`).join(" ");
- type(ent,70,150).then(()=>type(h1a,85,150)).then(()=>type(h1b,70,120,true)).then(()=>{def.classList.add("go");setTimeout(()=>h1b.querySelector(".ty").classList.add("done"),2600)});
+ type(ent,70,150).then(()=>type(h1a,120,350)).then(()=>type(h1b,70,120,true)).then(()=>{def.classList.add("go");setTimeout(()=>h1b.querySelector(".ty").classList.add("done"),2600)});
  document.querySelectorAll("[data-scr]").forEach((el,i)=>scr(el,900+i*220));
  const hs2=[...document.querySelectorAll("h2[data-type]")].map(prep);
  const terms=[...document.querySelectorAll(".term")];
